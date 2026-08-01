@@ -43,7 +43,18 @@ export function Configurator() {
   }
 
   async function copy() {
-    await navigator.clipboard.writeText(visible);
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(visible);
+    } else {
+      const textArea = document.createElement("textarea");
+      textArea.value = visible;
+      textArea.style.position = "fixed";
+      textArea.style.opacity = "0";
+      document.body.appendChild(textArea);
+      textArea.select();
+      document.execCommand("copy");
+      textArea.remove();
+    }
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1600);
   }
