@@ -2,6 +2,8 @@
 
 An open-source reference system for building a personalised AI English tutor with ChatGPT Projects and Notion.
 
+**Live site:** [english-learning-os.artem-altuhov.chatgpt.site](https://english-learning-os.artem-altuhov.chatgpt.site)
+
 The core idea is simple: protect the learner's first attempt, keep assisted performance separate from independent performance, and store only the evidence that can improve a future lesson.
 
 ## What this repository contains
@@ -44,7 +46,7 @@ For design rationale and system boundaries, see [architecture](docs/architecture
 Requires Node.js 22.13 or newer.
 
 ```bash
-npm ci
+npm install
 npm run dev
 ```
 
