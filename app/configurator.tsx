@@ -7,6 +7,7 @@ type ConfigInput = {
   platform: "chatgpt" | "claude";
   level: string;
   goal: string;
+  customGoal: string;
   focuses: string[];
   duration: number;
   frequency: number;
@@ -15,20 +16,36 @@ type ConfigInput = {
 };
 
 const goals = [
-  ["conversation", "Everyday conversation"],
-  ["travel", "Travel and practical situations"],
-  ["media", "Understand media and discuss ideas"],
-  ["writing", "Clear everyday writing"],
+  ["conversation", "Speak comfortably in everyday situations"],
+  ["travel", "Handle travel independently"],
+  ["media", "Understand films, videos, and podcasts"],
+  ["reading", "Read books, articles, and websites"],
+  ["writing", "Write clear messages and emails"],
+  ["exam", "Prepare for an English exam"],
+  ["general", "Improve and maintain general English"],
+  ["custom", "Something else"],
 ];
 
-const focuses = ["Fluency", "Grammar", "Vocabulary", "Listening", "Interaction", "Writing"];
+const focuses = [
+  "Speaking fluency",
+  "Conversation skills",
+  "Listening comprehension",
+  "Pronunciation",
+  "Grammar accuracy",
+  "Active vocabulary",
+  "Reading comprehension",
+  "Writing",
+  "Everyday phrases",
+  "Confidence and hesitation",
+];
 
 export function Configurator() {
   const [input, setInput] = useState<ConfigInput>({
     platform: "chatgpt",
     level: "B1",
     goal: "conversation",
-    focuses: ["Fluency", "Interaction"],
+    customGoal: "",
+    focuses: ["Speaking fluency", "Conversation skills"],
     duration: 15,
     frequency: 3,
     format: "mixed",
@@ -36,13 +53,15 @@ export function Configurator() {
   });
   const [copied, setCopied] = useState(false);
   const prompt = useMemo(() => generateBootstrapPrompt(input), [input]);
+  const focusLimitReached = input.focuses.length >= 3;
+  const customGoalMissing = input.goal === "custom" && !input.customGoal.trim();
 
   function toggleFocus(value: string) {
     setInput((current) => ({
       ...current,
       focuses: current.focuses.includes(value)
         ? current.focuses.filter((item) => item !== value)
-        : [...current.focuses, value],
+        : current.focuses.length < 3 ? [...current.focuses, value] : current.focuses,
     }));
   }
 
@@ -95,7 +114,8 @@ export function Configurator() {
         </div>
 
         <fieldset className="field">
-          <legend>Main goal</legend>
+          <legend>Learning goal</legend>
+          <p className="field-explanation"><b>The outcome you want.</b> Choose the real-life result English should help you achieve.</p>
           <div className="choice-stack">
             {goals.map(([value, label]) => (
               <label className={input.goal === value ? "choice active" : "choice"} key={value}>
@@ -104,17 +124,37 @@ export function Configurator() {
               </label>
             ))}
           </div>
+          {input.goal === "custom" && (
+            <div className="custom-goal">
+              <label htmlFor="custom-goal">Describe your goal</label>
+              <textarea
+                id="custom-goal"
+                value={input.customGoal}
+                maxLength={240}
+                placeholder="For example: follow guided museum tours and ask detailed questions"
+                onChange={(event) => setInput((current) => ({...current, customGoal: event.target.value}))}
+              />
+              <small>Write a concrete situation or result. The prompt will keep your wording.</small>
+            </div>
+          )}
         </fieldset>
 
         <fieldset className="field">
-          <legend>Current focus</legend>
+          <legend>Priority skills</legend>
+          <p className="field-explanation"><b>What to practise more often.</b> Choose up to three skills for the next lessons. The tutor still keeps the rest in balance.</p>
           <div className="chip-list">
             {focuses.map((focus) => (
-              <label className={input.focuses.includes(focus) ? "chip active" : "chip"} key={focus}>
-                <input type="checkbox" checked={input.focuses.includes(focus)} onChange={() => toggleFocus(focus)} />{focus}
+              <label className={input.focuses.includes(focus) ? "chip active" : focusLimitReached ? "chip disabled" : "chip"} key={focus}>
+                <input
+                  type="checkbox"
+                  checked={input.focuses.includes(focus)}
+                  disabled={focusLimitReached && !input.focuses.includes(focus)}
+                  onChange={() => toggleFocus(focus)}
+                />{focus}
               </label>
             ))}
           </div>
+          <div className="selection-count">{input.focuses.length}/3 selected</div>
         </fieldset>
 
         <div className="field range-field">
@@ -149,7 +189,9 @@ export function Configurator() {
       <div className="config-output">
         <div className="output-head">
           <div className="output-label"><span>MASTER SETUP PROMPT</span><small>{input.platform === "chatgpt" ? "FOR CHATGPT" : "FOR CLAUDE"}</small></div>
-          <button className="copy-button" type="button" onClick={copy} aria-live="polite">{copied ? "Copied" : "Copy prompt"}</button>
+          <button className="copy-button" type="button" onClick={copy} disabled={customGoalMissing} aria-live="polite">
+            {customGoalMissing ? "Add your goal" : copied ? "Copied" : "Copy prompt"}
+          </button>
         </div>
         <pre tabIndex={0}>{prompt}</pre>
         <div className="output-foot"><span><i /> Generated on this device</span><span>{prompt.length.toLocaleString()} characters</span></div>
