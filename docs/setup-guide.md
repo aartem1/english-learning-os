@@ -1,70 +1,84 @@
 # Setup guide
 
-This guide creates a practical first version. Keep it small until real use shows that more structure is necessary.
+The fastest path uses the website's bootstrap-prompt generator. The repository templates remain useful for inspection, manual setup, and recovery.
 
-## 1. Define an observable goal
+## Before starting
 
-Avoid a goal such as “improve my English.” Write two or three situations in which progress would be visible, for example:
+You need:
 
-- explain a plan for two minutes without switching languages;
-- understand the main point and one supporting detail in a short audio clip;
-- ask a follow-up question and repair a misunderstanding;
-- write a clear informal message without translating sentence by sentence.
+- ChatGPT or Claude;
+- a private Notion workspace;
+- Notion connected to the conversation with read/write permission if you want automatic creation.
 
-Record preferences and constraints in [Learner Profile](../templates/learner-profile.md). Treat a CEFR level as an approximate starting hypothesis, not a permanent label.
+Use a new or empty Notion parent page. Do not grant access to a wider workspace than the setup needs.
 
-## 2. Create the minimal Notion structure
+## Recommended path
 
-Create one root page and add:
+1. Open the [prompt generator](https://english-learning-os-ochre.vercel.app/#build).
+2. Choose the target platform, approximate level, goal, current focus, session duration, frequency, practice format, and feedback style.
+3. Copy the generated master setup prompt.
+4. Open a fresh ChatGPT or Claude conversation where Notion is connected.
+5. Paste the prompt.
+6. Confirm the exact Notion parent page and the configuration before allowing writes.
+7. Let the model create and read back the structure.
+8. Complete only the manual Project actions it lists.
+9. Run the generated verification prompt before the first lesson.
+10. Start the optional calibration session only after verification succeeds.
+
+The bootstrap prompt is intentionally interactive. It should not write until the target page and configuration are confirmed.
+
+## What should be created
+
+One root page named `English Learning OS` containing:
 
 - Learner Profile;
 - Current Learning State;
+- Method Source;
+- How to Use;
 - Sessions database;
 - Language Patterns database;
 - Practical Skills database;
 - Learning Queue database.
 
-Use the exact properties in [Notion schema](../templates/notion-schema.md). Achievements and raw transcripts are optional and should be added only when they serve a clear purpose.
+Sessions is the authoritative learning history. Other databases are derived working views and must remain reconcilable against Sessions.
 
-## 3. Create one ChatGPT Project
+## Manual actions that remain
 
-Create a new ChatGPT Project in the interface. Add:
+Models usually cannot finish product-interface actions on your behalf. Expect to:
 
-1. the adapted [Project Instructions](../templates/project-instructions.md) to the Project instructions field;
-2. this repository's method files as Project sources when useful;
-3. access to the new Notion root page and its children.
+1. create a private Project in ChatGPT or Claude;
+2. paste the generated Project Instructions;
+3. add the generated Method Source to Project knowledge;
+4. grant the Project access only to the new Notion root when supported;
+5. paste the verification prompt into the first Project chat.
 
-Do not upload Notion exports or raw transcripts to the Project. The connected Notion pages remain the live source.
+The exact interface labels can change. Follow current product wording rather than forcing an outdated label from this guide.
 
-## 4. Calibrate with a short lesson
+## If Notion is not connected
 
-Run a 10–15 minute mixed session that samples:
+The generated prompt must not claim that it created anything. Instead, it should return:
 
-- a short spontaneous response;
+- all page content as copy-ready Markdown;
+- the exact database properties and select options;
+- the order for creating databases and then relations;
+- Project Instructions;
+- Method Source;
+- a manual verification checklist.
+
+Build the four databases before adding relation properties. This avoids relations pointing to missing or duplicate databases.
+
+## First calibration
+
+Use a short mixed session that samples:
+
+- a spontaneous response;
 - one follow-up complication;
 - comprehension through a decision, inference, or appropriate response;
 - one retry or transfer after feedback.
 
-The purpose is to collect starting evidence, not assign a definitive overall level.
+The purpose is to collect starting evidence, not assign a definitive overall CEFR level.
 
-## 5. Inspect the first synchronisation
-
-Confirm that:
-
-- one Session was created;
-- initial and assisted results were not merged;
-- support level is explicit;
-- Current Learning State contains a concrete next focus;
-- no single error became a permanent weakness;
-- no sensitive detail was stored without a learning reason.
-
-## 6. Start ordinary use
-
-At the beginning of each lesson, the Project should read Current Learning State and start the best task without presenting a menu. A direct request always takes priority.
-
-After each meaningful cycle, write one Session and update the state before closing. If a write appears to fail, search for the expected record before creating another.
-
-## 7. Maintain the system
+## Maintenance
 
 Every few weeks:
 
@@ -72,5 +86,5 @@ Every few weeks:
 - check whether task families or topics are becoming repetitive;
 - verify that delayed retrieval is actually scheduled and performed;
 - reconcile derived patterns and skills against Sessions;
-- keep Project Instructions short and move detail into the method source;
+- keep Project Instructions short and move detail into Method Source;
 - update templates without rewriting historical evidence.

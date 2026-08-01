@@ -42,10 +42,10 @@ export default function Home() {
             state, evidence-aware adaptation, and transparent memory in Notion.
           </p>
           <div className="hero-actions">
-            <a className="button primary" href="#build">Configure your system</a>
+            <a className="button primary" href="#build">Generate your setup prompt</a>
             <a className="button secondary" href="https://github.com/aartem1/english-learning-os">Explore the repository</a>
           </div>
-          <p className="hero-note">No account · no API key · generated locally in your browser</p>
+          <p className="hero-note">One prompt · no API key · generated locally in your browser</p>
         </div>
 
         <div className="hero-system" aria-label="System overview">
@@ -116,7 +116,7 @@ export default function Home() {
           <div className="architecture-copy">
             <p className="section-kicker">02 / Architecture</p>
             <h2>Separate what is permanent, live, and historical.</h2>
-            <p>One giant prompt becomes duplicated and stale. English Learning OS gives each layer one job and a clear authority order.</p>
+            <p>The setup prompt is only an installer. It creates a runtime system where each layer has one job and a clear authority order.</p>
             <ol className="layer-list">
               <li><span>01</span><div><b>Project instructions</b><small>Always-on teaching and synchronisation rules</small></div></li>
               <li><span>02</span><div><b>Method source</b><small>Detailed mechanics, evidence rules, and schemas</small></div></li>
@@ -153,8 +153,8 @@ export default function Home() {
         <div className="shell">
           <div className="section-heading build-heading">
             <p className="section-kicker">03 / Build yours</p>
-            <h2>Generate a clean starting point.</h2>
-            <p>Choose only what affects teaching. The generator creates a generic Project Instructions draft and Learner Profile. Nothing leaves this page.</p>
+            <h2>Generate the prompt that builds the system.</h2>
+            <p>Choose what affects teaching, then paste one self-contained prompt into ChatGPT or Claude. With Notion connected, it creates and verifies the structure; without it, the same prompt produces a complete manual setup pack. Nothing leaves this page.</p>
           </div>
           <Configurator />
         </div>
@@ -163,13 +163,13 @@ export default function Home() {
       <section className="section shell setup-section">
         <div className="section-heading compact">
           <p className="section-kicker">Setup path</p>
-          <h2>From empty project to first lesson.</h2>
+          <h2>From one prompt to a verified setup.</h2>
         </div>
         <div className="setup-grid">
-          <article><span>01</span><h3>Configure</h3><p>Define an observable goal, preferred lesson shape, and useful constraints.</p></article>
-          <article><span>02</span><h3>Create memory</h3><p>Build the minimal Notion pages and databases from the repository schema.</p></article>
-          <article><span>03</span><h3>Connect</h3><p>Add the generated rules and method source to one ChatGPT Project.</p></article>
-          <article><span>04</span><h3>Calibrate</h3><p>Run a short session, inspect what was saved, then remove anything that does not affect the next task.</p></article>
+          <article><span>01</span><h3>Generate</h3><p>Choose a platform, working level, focus, session shape, and feedback style.</p></article>
+          <article><span>02</span><h3>Paste</h3><p>Open a fresh ChatGPT or Claude chat with Notion connected and paste the master prompt.</p></article>
+          <article><span>03</span><h3>Confirm</h3><p>Select the Notion parent page and approve the exact structure before any write.</p></article>
+          <article><span>04</span><h3>Finish</h3><p>Complete the short manual Project setup, run the verification prompt, then calibrate.</p></article>
         </div>
         <a className="text-link" href="https://github.com/aartem1/english-learning-os/blob/main/docs/setup-guide.md">Read the complete setup guide ↗</a>
       </section>
@@ -188,7 +188,7 @@ export default function Home() {
 
       <footer className="shell">
         <div className="brand"><span className="brand-mark">EL</span><span>English Learning OS</span></div>
-        <p>Open-source reference implementation for ChatGPT Projects + Notion.</p>
+        <p>Open-source reference implementation for ChatGPT or Claude Projects + Notion.</p>
         <a href="https://github.com/aartem1/english-learning-os">GitHub ↗</a>
       </footer>
     </main>

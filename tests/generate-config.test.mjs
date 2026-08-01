@@ -1,32 +1,44 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { generateConfig } from "../lib/generate-config.mjs";
+import { generateBootstrapPrompt } from "../lib/generate-config.mjs";
 
-test("generates both documents from configuration", () => {
-  const result = generateConfig({
+test("generates a self-contained ChatGPT setup prompt", () => {
+  const prompt = generateBootstrapPrompt({
+    platform: "chatgpt",
     level: "B2",
     goal: "media",
     focuses: ["Listening", "Vocabulary"],
     duration: 20,
+    frequency: 4,
+    format: "voice",
     feedback: "direct",
   });
 
-  assert.match(result.instructions, /approximate starting level is B2/);
-  assert.match(result.instructions, /Typical session: 20 minutes/);
-  assert.match(result.instructions, /Listening, Vocabulary/);
-  assert.match(result.profile, /understand English-language media/i);
+  assert.match(prompt, /runtime materials for a ChatGPT Project/);
+  assert.match(prompt, /Approximate starting level: B2/);
+  assert.match(prompt, /Typical session: 20 minutes, about 4 times per week/);
+  assert.match(prompt, /Listening, Vocabulary/);
+  assert.match(prompt, /SESSIONS — authoritative history/);
+  assert.match(prompt, /MANUAL SETUP GUIDE/);
+  assert.match(prompt, /Never claim that Notion is connected/);
 });
 
-test("uses safe defaults for unknown values and empty focus", () => {
-  const result = generateConfig({
+test("adapts platform copy and uses safe defaults", () => {
+  const prompt = generateBootstrapPrompt({
+    platform: "claude",
     level: "Not sure",
     goal: "unknown",
     focuses: [],
-    duration: 10,
+    duration: Number.NaN,
+    frequency: Number.NaN,
+    format: "unknown",
     feedback: "unknown",
   });
 
-  assert.match(result.instructions, /everyday conversations/);
-  assert.match(result.instructions, /balanced communication skills/);
-  assert.match(result.instructions, /one required correction/);
+  assert.match(prompt, /runtime materials for a Claude Project/);
+  assert.match(prompt, /everyday conversations/);
+  assert.match(prompt, /balanced communication skills/);
+  assert.match(prompt, /15 minutes, about 3 times per week/);
+  assert.match(prompt, /mix of voice and text/);
+  assert.match(prompt, /one required correction/);
 });
