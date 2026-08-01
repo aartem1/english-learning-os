@@ -1,6 +1,12 @@
 # Architecture
 
-English Learning OS is deliberately split into layers with different lifetimes and authority. This prevents one large prompt from becoming a duplicated mixture of method, live state, and history.
+English Learning OS is deliberately split into layers with different lifetimes and authority. The large bootstrap prompt is a one-time installer. It creates smaller runtime artifacts instead of becoming the tutor's permanent context.
+
+## Setup plane
+
+The browser generator produces a deterministic bootstrap prompt from a small learner configuration. The prompt detects available Notion tools, requires confirmation before writing, creates or prepares the workspace, generates runtime artifacts, and verifies the result.
+
+The setup plane never becomes a source of learning truth. Once installation is complete, runtime state lives in the layers below.
 
 ## Layers
 

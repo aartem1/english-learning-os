@@ -2,6 +2,8 @@
 
 English Learning OS is designed to work with less personal data, not more.
 
+The website generator runs locally in the browser. It does not submit configuration to a server. The generated prompt is visible before it is copied, so the learner can inspect or edit every instruction.
+
 ## Store only useful learning context
 
 Include information only when it can plausibly change task selection, difficulty, feedback, or review timing. A practical learning goal can be described without recording an employer, precise location, family information, health information, financial data, or private messages.
@@ -29,3 +31,7 @@ Before publishing a template, repository, screenshot, export, or demo:
 - create the public repository from a clean history if sensitive data was ever committed.
 
 The examples in this repository are synthetic and are not derived from a real learner's profile or transcript.
+
+## Limit connector access
+
+When running the bootstrap prompt, select one Notion parent page and keep all writes inside it. The model should search only that parent for duplicates, ask before reusing an existing system, and verify every write by reading it back. If Notion tools are unavailable, it must switch to a manual setup pack rather than claim success.

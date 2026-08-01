@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "English Learning OS — Persistent AI English practice",
+  title: "English Learning OS — Build a persistent AI English tutor",
   description:
-    "An open-source blueprint for a personalised AI English tutor with evidence-aware adaptation and transparent memory in Notion.",
+    "Generate one setup prompt that builds an evidence-aware AI English tutor with transparent memory in Notion.",
   other: {
     "codex-preview": "development",
   },

@@ -1,45 +1,50 @@
 # English Learning OS
 
-An open-source reference system for building a personalised AI English tutor with ChatGPT Projects and Notion.
+An open-source system for creating a personalised AI English tutor with persistent, inspectable learning state in Notion.
 
-**Live site:** [english-learning-os.artem-altuhov.chatgpt.site](https://english-learning-os.artem-altuhov.chatgpt.site)
+**Live site:** [english-learning-os-ochre.vercel.app](https://english-learning-os-ochre.vercel.app)
 
-The core idea is simple: protect the learner's first attempt, keep assisted performance separate from independent performance, and store only the evidence that can improve a future lesson.
+The website generates one self-contained bootstrap prompt for ChatGPT or Claude. Paste it into a fresh conversation with Notion connected: the model builds the workspace, prepares the runtime Project materials, verifies what it created, and returns the few interface steps that still require a person.
 
-## What this repository contains
+The generator runs entirely in the browser. It sends no learner configuration to this site or to an API.
 
-- a public case-study website and local configuration generator;
-- generic ChatGPT Project Instructions;
-- an evidence-aware lesson method;
-- a minimal Notion data model;
-- Learner Profile and Current Learning State templates;
-- a fully synthetic example with no real learner data;
-- setup, architecture, privacy, and maintenance guidance.
+## Why this is more than a tutor prompt
 
-## Why it exists
+A useful chat is not automatically a learning system. Across conversations, an AI tutor can lose state, mistake an immediate corrected answer for mastery, repeat successful formats, and accumulate notes that never affect the next task.
 
-A useful chat is not automatically a learning system. Across conversations, an AI tutor can lose state, mistake an immediate corrected answer for mastery, repeat successful exercise formats, and accumulate notes that never affect the next lesson.
+English Learning OS separates:
 
-English Learning OS addresses those failure modes by separating:
-
-1. **Project Instructions** — short always-on runtime rules;
-2. **Method source** — detailed teaching and evidence mechanics;
-3. **Current Learning State** — a compact operational snapshot;
-4. **Notion databases** — inspectable history and learning evidence.
+1. **Bootstrap prompt** — a one-time installer, not a runtime tutor prompt;
+2. **Project Instructions** — short always-on rules for ChatGPT or Claude;
+3. **Method Source** — detailed teaching and evidence mechanics;
+4. **Current Learning State** — a compact operational snapshot;
+5. **Notion databases** — inspectable history and learning evidence.
 
 The reference lesson loop is:
 
 `independent attempt → limited feedback → fresh retry → changed-context transfer → delayed retrieval`
 
-## Start here
+## What the bootstrap prompt does
 
-1. Read the [setup guide](docs/setup-guide.md).
-2. Copy and adapt [Project Instructions](templates/project-instructions.md).
-3. Create the [Learner Profile](templates/learner-profile.md) and [Current Learning State](templates/current-learning-state.md).
-4. Build the minimal [Notion schema](templates/notion-schema.md).
-5. Use the [synthetic example](examples/synthetic-learner.md) to understand the intended level of detail.
+- checks whether Notion tools are actually available;
+- asks the learner to confirm one target parent page before writing;
+- searches for an existing system to avoid silent duplicates;
+- creates the minimal pages and databases;
+- keeps initial, assisted, and delayed evidence separate;
+- generates tailored Project Instructions and a Method Source;
+- reads the result back instead of claiming unverified success;
+- produces a short platform-specific manual setup guide;
+- falls back to a complete copy-ready setup pack when Notion is unavailable.
 
-For design rationale and system boundaries, see [architecture](docs/architecture.md) and [privacy](docs/privacy.md).
+## Repository map
+
+- [`lib/generate-config.mjs`](lib/generate-config.mjs) — deterministic bootstrap-prompt generator;
+- [`app/configurator.tsx`](app/configurator.tsx) — local browser configurator;
+- [`docs/setup-guide.md`](docs/setup-guide.md) — end-user setup and fallback path;
+- [`docs/architecture.md`](docs/architecture.md) — authority, state, and evidence model;
+- [`templates/`](templates) — the runtime artifacts created by the setup process;
+- [`examples/synthetic-learner.md`](examples/synthetic-learner.md) — fictional example only;
+- [`docs/privacy.md`](docs/privacy.md) — data-minimisation and publishing boundary.
 
 ## Local development
 
@@ -55,11 +60,14 @@ Quality checks:
 ```bash
 npm run lint
 npm test
+npm run build
 ```
 
 ## Scope and limitations
 
-This is an engineering reference implementation, not evidence that the method is pedagogically superior. A model working from transcripts cannot reliably assess pronunciation, rhythm, stress, intonation, or full spoken intelligibility. Models can also create incorrect feedback or records; the external state should remain visible and editable.
+This is an engineering reference implementation, not evidence that the method is pedagogically superior. Automatic workspace creation requires a model conversation with working Notion read/write tools. Without them, the generated prompt can only produce a manual setup pack.
+
+A model working from transcripts cannot reliably assess pronunciation, rhythm, stress, intonation, or full spoken intelligibility. Models can also create incorrect feedback or records; external state must remain visible and editable.
 
 No personal learner records, private Notion links, real transcripts, workplace information, or proprietary materials are included.
 
