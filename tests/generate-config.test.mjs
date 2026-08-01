@@ -7,7 +7,8 @@ test("generates a self-contained ChatGPT setup prompt", () => {
     platform: "chatgpt",
     level: "B2",
     goal: "media",
-    focuses: ["Listening", "Vocabulary"],
+    customGoal: "",
+    focuses: ["Listening comprehension", "Active vocabulary"],
     duration: 20,
     frequency: 4,
     format: "voice",
@@ -17,7 +18,7 @@ test("generates a self-contained ChatGPT setup prompt", () => {
   assert.match(prompt, /runtime materials for a ChatGPT Project/);
   assert.match(prompt, /Approximate starting level: B2/);
   assert.match(prompt, /Typical session: 20 minutes, about 4 times per week/);
-  assert.match(prompt, /Listening, Vocabulary/);
+  assert.match(prompt, /Listening comprehension, Active vocabulary/);
   assert.match(prompt, /SESSIONS — authoritative history/);
   assert.match(prompt, /MANUAL SETUP GUIDE/);
   assert.match(prompt, /Never claim that Notion is connected/);
@@ -28,6 +29,7 @@ test("adapts platform copy and uses safe defaults", () => {
     platform: "claude",
     level: "Not sure",
     goal: "unknown",
+    customGoal: "",
     focuses: [],
     duration: Number.NaN,
     frequency: Number.NaN,
@@ -41,4 +43,20 @@ test("adapts platform copy and uses safe defaults", () => {
   assert.match(prompt, /15 minutes, about 3 times per week/);
   assert.match(prompt, /mix of voice and text/);
   assert.match(prompt, /one required correction/);
+});
+
+test("preserves a custom learning goal", () => {
+  const prompt = generateBootstrapPrompt({
+    platform: "chatgpt",
+    level: "A2",
+    goal: "custom",
+    customGoal: "follow guided museum tours and ask detailed questions",
+    focuses: ["Listening comprehension", "Everyday phrases"],
+    duration: 10,
+    frequency: 2,
+    format: "mixed",
+    feedback: "gentle",
+  });
+
+  assert.match(prompt, /Main goal: follow guided museum tours and ask detailed questions/);
 });

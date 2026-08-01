@@ -48,26 +48,27 @@ export default function Home() {
           <p className="hero-note">One prompt · no API key · generated locally in your browser</p>
         </div>
 
-        <div className="hero-system" aria-label="System overview">
-          <div className="system-meta"><span>LIVE LEARNING LOOP</span><span>v1.0</span></div>
-          <div className="signal signal-one" />
-          <div className="signal signal-two" />
-          <div className="system-node node-rules">
-            <small>01 / RULES</small>
-            <strong>Project instructions</strong>
-            <span>Short runtime contract</span>
+        <div className="hero-system" aria-label="How one learning cycle works">
+          <div className="system-meta"><span>ONE LEARNING CYCLE</span><span>4 STEPS</span></div>
+          <div className="system-flow">
+            <div className="flow-step">
+              <span>01</span>
+              <div><strong>You try first</strong><small>The tutor sees what you can do without hints.</small></div>
+            </div>
+            <div className="flow-step">
+              <span>02</span>
+              <div><strong>The tutor helps briefly</strong><small>You get one useful correction, then try again.</small></div>
+            </div>
+            <div className="flow-step">
+              <span>03</span>
+              <div><strong>Useful evidence is saved</strong><small>Notion keeps the result, support used, and next priority.</small></div>
+            </div>
+            <div className="flow-step flow-result">
+              <span>04</span>
+              <div><strong>The next lesson starts smarter</strong><small>It reviews what is due instead of starting from zero.</small></div>
+            </div>
           </div>
-          <div className="system-node node-state">
-            <small>02 / STATE</small>
-            <strong>Current focus</strong>
-            <span>Read before each lesson</span>
-          </div>
-          <div className="system-node node-evidence">
-            <small>03 / EVIDENCE</small>
-            <strong>Notion memory</strong>
-            <span>Write after meaningful cycles</span>
-          </div>
-          <div className="system-status"><i /> Next task selected from evidence</div>
+          <div className="system-status"><i /> Each session changes what happens next</div>
         </div>
       </section>
 
@@ -166,7 +167,7 @@ export default function Home() {
           <h2>From one prompt to a verified setup.</h2>
         </div>
         <div className="setup-grid">
-          <article><span>01</span><h3>Generate</h3><p>Choose a platform, working level, focus, session shape, and feedback style.</p></article>
+          <article><span>01</span><h3>Generate</h3><p>Choose a platform, starting level, real-world goal, priority skills, and session shape.</p></article>
           <article><span>02</span><h3>Paste</h3><p>Open a fresh ChatGPT or Claude chat with Notion connected and paste the master prompt.</p></article>
           <article><span>03</span><h3>Confirm</h3><p>Select the Notion parent page and approve the exact structure before any write.</p></article>
           <article><span>04</span><h3>Finish</h3><p>Complete the short manual Project setup, run the verification prompt, then calibrate.</p></article>
