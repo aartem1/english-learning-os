@@ -16,6 +16,10 @@ export const metadata: Metadata = {
   title: "English Learning OS — Build a persistent AI English tutor",
   description:
     "Generate one setup prompt that builds an evidence-aware AI English tutor with transparent memory in Notion.",
+  alternates: {
+    canonical: "/",
+    languages: { en: "/", ru: "/ru" },
+  },
   other: {
     "codex-preview": "development",
   },
