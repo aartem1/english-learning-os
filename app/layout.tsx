@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "English Learning OS — Build a persistent AI English tutor",
+  title: "English Learning OS — Set up an AI English tutor",
   description:
-    "Generate one setup prompt that builds an evidence-aware AI English tutor with transparent memory in Notion.",
+    "Generate one prompt that sets up an AI English tutor, stores lesson history in Notion, and uses past results to choose what to practise next.",
   alternates: {
     canonical: "/",
     languages: { en: "/", ru: "/ru" },
