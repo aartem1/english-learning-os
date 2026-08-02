@@ -15,11 +15,11 @@ test("generates a self-contained ChatGPT setup prompt", () => {
     feedback: "direct",
   });
 
-  assert.match(prompt, /runtime materials for a ChatGPT Project/);
+  assert.match(prompt, /materials needed for a ChatGPT Project/);
   assert.match(prompt, /Approximate starting level: B2/);
   assert.match(prompt, /Typical session: 20 minutes, about 4 times per week/);
   assert.match(prompt, /Listening comprehension, Active vocabulary/);
-  assert.match(prompt, /SESSIONS — authoritative history/);
+  assert.match(prompt, /SESSIONS — primary lesson history/);
   assert.match(prompt, /MANUAL SETUP GUIDE/);
   assert.match(prompt, /Never claim that Notion is connected/);
 });
@@ -37,7 +37,7 @@ test("adapts platform copy and uses safe defaults", () => {
     feedback: "unknown",
   });
 
-  assert.match(prompt, /runtime materials for a Claude Project/);
+  assert.match(prompt, /materials needed for a Claude Project/);
   assert.match(prompt, /everyday conversations/);
   assert.match(prompt, /balanced communication skills/);
   assert.match(prompt, /15 minutes, about 3 times per week/);
