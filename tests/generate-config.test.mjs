@@ -60,3 +60,22 @@ test("preserves a custom learning goal", () => {
 
   assert.match(prompt, /Main goal: follow guided museum tours and ask detailed questions/);
 });
+
+test("generates Russian-facing setup configuration", () => {
+  const prompt = generateBootstrapPrompt({
+    locale: "ru",
+    platform: "chatgpt",
+    level: "B1",
+    goal: "travel",
+    customGoal: "",
+    focuses: ["speaking", "listening"],
+    duration: 15,
+    frequency: 3,
+    format: "mixed",
+    feedback: "balanced",
+  });
+
+  assert.match(prompt, /write all user-facing setup materials in Russian/);
+  assert.match(prompt, /самостоятельно и понятно решать практические задачи в поездках/);
+  assert.match(prompt, /беглость речи, понимание на слух/);
+});
