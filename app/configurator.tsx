@@ -6,6 +6,7 @@ import type { Locale } from "./home-page";
 
 type ConfigInput = {
   platform: "chatgpt" | "claude";
+  systemLanguage: "en" | "ru";
   level: string;
   goal: string;
   customGoal: string;
@@ -22,9 +23,10 @@ const focusKeys = ["speaking", "conversation", "listening", "pronunciation", "gr
 const ui = {
   en: {
     paste: "Where will you paste the prompt?", level: "Approximate starting level", unsure: "Not sure", levelNote: "A starting hypothesis, never a permanent difficulty label.",
+    systemLanguage: "Setup and learning language", systemLanguageHelp: "Controls the generated prompt, setup conversation, Notion materials, explanations, feedback, and lessons — independently of this website's language.", languages: ["English only", "Russian setup and explanations"],
     goal: "Learning goal", goalLead: "The outcome you want.", goalHelp: "Choose the real-life result English should help you achieve.",
     goals: ["Speak comfortably in everyday situations", "Handle travel independently", "Understand films, videos, and podcasts", "Read books, articles, and websites", "Write clear messages and emails", "Prepare for an English exam", "Improve and maintain general English", "Something else"],
-    describe: "Describe your goal", placeholder: "For example: follow guided museum tours and ask detailed questions", customNote: "Write a concrete situation or result. The prompt will keep your wording.",
+    describe: "Describe your goal", placeholder: "For example: follow guided museum tours and ask detailed questions", customNote: "Write a concrete situation or result. The prompt will keep your wording.", customEnglishNote: "To keep the entire prompt in English, write the custom goal in English.", customEnglishError: "Write the goal in English",
     priority: "Priority skills", priorityLead: "What to practise more often.", priorityHelp: "Choose up to three skills for the next lessons. The tutor still keeps the rest in balance.",
     focuses: ["Speaking fluency", "Conversation skills", "Listening comprehension", "Pronunciation", "Grammar accuracy", "Active vocabulary", "Reading comprehension", "Writing", "Everyday phrases", "Confidence and hesitation"],
     selected: "selected", session: "Typical session", min: "min", frequency: "Sessions per week", format: "Practice format", formats: ["Voice first", "Voice and text", "Text first"], feedback: "Feedback style", feedbacks: ["Gentle — one essential change", "Balanced — one required, one optional", "Direct — concise and explicit"],
@@ -32,9 +34,10 @@ const ui = {
   },
   ru: {
     paste: "Куда вы вставите промпт?", level: "Примерный начальный уровень", unsure: "Не уверен(а)", levelNote: "Это стартовая гипотеза, а не постоянное ограничение сложности.",
+    systemLanguage: "Язык настройки и обучения", systemLanguageHelp: "Определяет язык промпта, настройки, материалов в Notion, объяснений, обратной связи и занятий. Язык сайта на это не влияет.", languages: ["Только английский", "Русский для настройки и объяснений"],
     goal: "Цель обучения", goalLead: "Какой результат вам нужен.", goalHelp: "Выберите реальную ситуацию, в которой английский должен вам помочь.",
     goals: ["Уверенно общаться в повседневных ситуациях", "Самостоятельно справляться в поездках", "Понимать фильмы, видео и подкасты", "Читать книги, статьи и сайты", "Писать понятные сообщения и письма", "Подготовиться к экзамену по английскому", "Улучшать и поддерживать общий английский", "Другая цель"],
-    describe: "Опишите свою цель", placeholder: "Например: понимать экскурсии в музеях и задавать подробные вопросы", customNote: "Опишите конкретную ситуацию или результат. Формулировка попадёт в промпт без изменений.",
+    describe: "Опишите свою цель", placeholder: "Например: понимать экскурсии в музеях и задавать подробные вопросы", customNote: "Опишите конкретную ситуацию или результат. Формулировка попадёт в промпт без изменений.", customEnglishNote: "Чтобы весь промпт остался английским, напишите кастомную цель по-английски.", customEnglishError: "Напишите цель по-английски",
     priority: "Приоритетные навыки", priorityLead: "Что практиковать чаще.", priorityHelp: "Выберите до трёх навыков для ближайших занятий. Остальные система продолжит поддерживать.",
     focuses: ["Беглость речи", "Разговорные навыки", "Понимание на слух", "Произношение", "Грамматическая точность", "Активный словарь", "Понимание прочитанного", "Письмо", "Повседневные выражения", "Уверенность и паузы"],
     selected: "выбрано", session: "Обычная длительность", min: "мин", frequency: "Занятий в неделю", format: "Формат практики", formats: ["В первую очередь голосом", "Голосом и текстом", "В первую очередь текстом"], feedback: "Стиль обратной связи", feedbacks: ["Мягкий — одно главное исправление", "Сбалансированный — одно обязательное и одно дополнительное", "Прямой — кратко и явно"],
@@ -46,6 +49,7 @@ export function Configurator({ locale }: { locale: Locale }) {
   const t = ui[locale];
   const [input, setInput] = useState<ConfigInput>({
     platform: "chatgpt",
+    systemLanguage: locale,
     level: "B1",
     goal: "conversation",
     customGoal: "",
@@ -56,9 +60,14 @@ export function Configurator({ locale }: { locale: Locale }) {
     feedback: "balanced",
   });
   const [copied, setCopied] = useState(false);
-  const prompt = useMemo(() => generateBootstrapPrompt({ ...input, locale }), [input, locale]);
   const focusLimitReached = input.focuses.length >= 3;
   const customGoalMissing = input.goal === "custom" && !input.customGoal.trim();
+  const customGoalIsNotEnglish = input.goal === "custom" && input.systemLanguage === "en" && /[А-Яа-яЁё]/.test(input.customGoal);
+  const prompt = useMemo(() => generateBootstrapPrompt({
+    ...input,
+    customGoal: input.systemLanguage === "en" && /[А-Яа-яЁё]/.test(input.customGoal) ? "" : input.customGoal,
+    locale: input.systemLanguage,
+  }), [input]);
 
   function toggleFocus(value: string) {
     setInput((current) => ({
@@ -109,6 +118,24 @@ export function Configurator({ locale }: { locale: Locale }) {
           </div>
         </fieldset>
 
+        <fieldset className="field">
+          <legend>{t.systemLanguage}</legend>
+          <p className="field-explanation">{t.systemLanguageHelp}</p>
+          <div className="choice-stack">
+            {(["en", "ru"] as const).map((systemLanguage, index) => (
+              <label className={input.systemLanguage === systemLanguage ? "choice active" : "choice"} key={systemLanguage}>
+                <input
+                  type="radio"
+                  name="system-language"
+                  checked={input.systemLanguage === systemLanguage}
+                  onChange={() => setInput((current) => ({ ...current, systemLanguage }))}
+                />
+                <span>{t.languages[index]}</span><i />
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
         <div className="field">
           <label htmlFor="level">{t.level}</label>
           <select id="level" value={input.level} onChange={(event) => setInput((current) => ({...current, level: event.target.value}))}>
@@ -138,7 +165,7 @@ export function Configurator({ locale }: { locale: Locale }) {
                 placeholder={t.placeholder}
                 onChange={(event) => setInput((current) => ({...current, customGoal: event.target.value}))}
               />
-              <small>{t.customNote}</small>
+              <small>{input.systemLanguage === "en" ? t.customEnglishNote : t.customNote}</small>
             </div>
           )}
         </fieldset>
@@ -193,8 +220,8 @@ export function Configurator({ locale }: { locale: Locale }) {
       <div className="config-output">
         <div className="output-head">
           <div className="output-label"><span>{t.prompt}</span><small>{t.for} {input.platform === "chatgpt" ? "CHATGPT" : "CLAUDE"}</small></div>
-          <button className="copy-button" type="button" onClick={copy} disabled={customGoalMissing} aria-live="polite">
-            {customGoalMissing ? t.addGoal : copied ? t.copied : t.copy}
+          <button className="copy-button" type="button" onClick={copy} disabled={customGoalMissing || customGoalIsNotEnglish} aria-live="polite">
+            {customGoalMissing ? t.addGoal : customGoalIsNotEnglish ? t.customEnglishError : copied ? t.copied : t.copy}
           </button>
         </div>
         <pre tabIndex={0}>{prompt}</pre>
