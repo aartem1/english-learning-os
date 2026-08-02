@@ -333,3 +333,93 @@ footer a { color: var(--ink); font-weight: 650; }
   main[lang="ru"] h1 { font-size: 40px; }
   .section-heading h2, .architecture-copy h2, .limits h2 { font-size: 36px; }
 }
+
+
+/* Readability scale */
+body { font-size: 17px; line-height: 1.5; }
+.brand { font-size: 15px; }
+nav { font-size: 14px; }
+.language-switch { font-size: 11px; }
+.eyebrow, .section-kicker { font-size: 12px; }
+.hero-lede { font-size: 20px; line-height: 1.58; }
+.button { font-size: 14px; }
+.hero-note { font-size: 11px; }
+.system-meta, .panel-head { font-size: 10px; }
+.flow-step strong { font-size: 16px; }
+.flow-step small { font-size: 12px; line-height: 1.55; }
+.system-status { font-size: 10px; }
+
+.problem-list b,
+.loop-grid article > span,
+.setup-grid article > span { font-size: 11px; }
+.problem-list h3 { font-size: 17px; line-height: 1.4; }
+.problem-list p,
+.loop-grid p,
+.setup-grid p { font-size: 15px; line-height: 1.65; }
+.section-heading > p:last-child { font-size: 17px; line-height: 1.65; }
+
+.evidence-card > span { font-size: 11px; }
+.evidence-card p { font-size: 15px; line-height: 1.6; }
+.evidence-rule { font-size: 14px; }
+.evidence-rule span { font-size: 11px; }
+
+.lesson-plan li > span { font-size: 10px; }
+.lesson-plan h3 { font-size: 17px; }
+.lesson-plan p { font-size: 14px; line-height: 1.6; }
+.transcript-turn > span { font-size: 10px; }
+.transcript-turn blockquote { font-size: 16px; line-height: 1.6; }
+.transcript-turn p { font-size: 13px; line-height: 1.6; }
+.adaptation-grid dt { font-size: 10px; }
+.adaptation-grid dd { font-size: 14px; line-height: 1.6; }
+.next-check > p:last-child,
+.variant-grid p { font-size: 14px; line-height: 1.65; }
+
+.voice-heading > p:last-child { font-size: 15px; line-height: 1.65; }
+.voice-flow article > span { font-size: 10px; }
+.voice-flow h4 { font-size: 15px; }
+.voice-flow p { font-size: 13px; line-height: 1.6; }
+.voice-note strong { font-size: 14px; }
+.voice-note p { font-size: 14px; line-height: 1.65; }
+.voice-sources { font-size: 10px; }
+
+.layer-list li > span { font-size: 10px; }
+.layer-list b { font-size: 15px; }
+.layer-list small { font-size: 13px; line-height: 1.45; }
+.memory-row > span { font-size: 10px; }
+.memory-row strong { font-size: 14px; }
+.memory-row p { font-size: 13px; line-height: 1.45; }
+.panel-foot { font-size: 10px; }
+.priority-line span { font-size: 10px; }
+.priority-line b { font-size: 14px; }
+.selection-note { font-size: 14px; line-height: 1.65; }
+
+.field > label,
+.field legend { font-size: 11px; }
+.field small { font-size: 12px; line-height: 1.5; }
+.field-explanation { font-size: 13px; line-height: 1.6; }
+.choice { font-size: 14px; }
+.chip { font-size: 13px; }
+.focus-difference { font-size: 12px; line-height: 1.55; }
+.selection-count { font-size: 10px; }
+.custom-goal > label { font-size: 12px; }
+.custom-goal textarea { font-size: 14px; line-height: 1.6; }
+.range-field output { font-size: 12px; }
+.output-label { font-size: 11px; }
+.output-label small { font-size: 9px; }
+.copy-button { font-size: 11px; }
+.config-output pre { font-size: 12px; line-height: 1.75; }
+.output-foot { font-size: 10px; }
+
+.text-link { font-size: 14px; }
+.limits li { font-size: 15px; line-height: 1.6; }
+footer { font-size: 13px; line-height: 1.5; }
+
+@media (max-width: 600px) {
+  .brand { font-size: 13px; }
+  nav { font-size: 12px; }
+  .hero-lede { font-size: 17px; }
+  .transcript-turn blockquote { font-size: 15px; }
+  .output-label { font-size: 10px; line-height: 1.35; }
+  .output-label small { font-size: 8px; }
+  .config-output pre { font-size: 11px; }
+}
