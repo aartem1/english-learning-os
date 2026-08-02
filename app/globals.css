@@ -31,6 +31,7 @@ button, input, select, textarea { font: inherit; }
 .brand-mark { width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--ink); font: 600 11px/1 var(--font-geist-mono); }
 nav { display: flex; align-items: center; gap: 30px; font-size: 13px; color: #444942; }
 nav a:hover { color: var(--ink); }
+.language-switch { min-width: 34px; padding: 7px 8px; border: 1px solid var(--line); color: var(--ink); font: 650 10px/1 var(--font-geist-mono); text-align: center; }
 .nav-github { border-left: 1px solid var(--line); padding-left: 30px; font-weight: 650; color: var(--ink); }
 
 .hero { min-height: 720px; padding-block: 88px 96px; display: grid; grid-template-columns: 1.05fr .95fr; gap: 76px; align-items: center; }
@@ -175,7 +176,8 @@ footer a { color: var(--ink); font-weight: 650; }
 
 @media (max-width: 900px) {
   .shell { width: min(100% - 32px, 720px); }
-  nav a:not(.nav-github) { display: none; }
+  nav a:not(.nav-github):not(.language-switch) { display: none; }
+  nav { gap: 14px; }
   .nav-github { border: 0; padding: 0; }
   .hero { min-height: auto; padding-block: 65px 80px; grid-template-columns: 1fr; gap: 58px; }
   .hero-system { width: min(100%, 560px); }
