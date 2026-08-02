@@ -1,12 +1,23 @@
 # English Learning OS
 
-An open-source system for creating a personalised AI English tutor with persistent, inspectable learning state in Notion.
+An open-source reference implementation for creating a personalised AI English tutor with persistent, inspectable learning state in Notion.
 
-**Live site:** [english-learning-os-ochre.vercel.app](https://english-learning-os-ochre.vercel.app)
+**Live site:** [English](https://english-learning-os-ochre.vercel.app) · [Русский](https://english-learning-os-ochre.vercel.app/ru)
 
 The website generates one self-contained bootstrap prompt for ChatGPT or Claude. Paste it into a fresh conversation with Notion connected: the model builds the workspace, prepares the runtime Project materials, verifies what it created, and returns the few interface steps that still require a person.
 
 The generator runs entirely in the browser. It sends no learner configuration to this site or to an API.
+
+## Engineering highlights
+
+- deterministic, dependency-free prompt generation with Node test coverage;
+- Next.js App Router with separate English and Russian document roots;
+- website language and generated learning-system language are independent;
+- a client-only configurator with no backend, account, API key, or analytics;
+- a layered runtime model that separates instructions, method, current state, and evidence;
+- automatic Notion setup with confirmation, duplicate checks, read-back verification, and a complete manual fallback;
+- synthetic examples and explicit privacy boundaries instead of real learner data;
+- security headers, automated dependency updates, and GitHub Actions checks for audit, lint, tests, and the production build.
 
 ## Why this is more than a tutor prompt
 
@@ -51,7 +62,7 @@ The reference lesson loop is:
 Requires Node.js 24.x.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
