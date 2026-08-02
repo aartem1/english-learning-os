@@ -18,7 +18,8 @@ type ConfigInput = {
 };
 
 const goalKeys = ["conversation", "travel", "media", "reading", "writing", "exam", "general", "custom"] as const;
-const focusKeys = ["speaking", "conversation", "listening", "pronunciation", "grammar", "vocabulary", "reading", "writing", "phrases", "confidence"] as const;
+const focusKeys = ["fluency", "interaction", "listening", "pronunciation", "grammar", "vocabulary", "reading", "writing", "phrases", "repair"] as const;
+const formatIndex = { voice: 0, mixed: 1, text: 2 } as const;
 
 const ui = {
   en: {
@@ -28,8 +29,9 @@ const ui = {
     goals: ["Speak comfortably in everyday situations", "Handle travel independently", "Understand films, videos, and podcasts", "Read books, articles, and websites", "Write clear messages and emails", "Prepare for an English exam", "Improve and maintain general English", "Something else"],
     describe: "Describe your goal", placeholder: "For example: follow guided museum tours and ask detailed questions", customNote: "Describe a specific situation or result. Your wording will be added to the prompt unchanged.", customEnglishNote: "Write this goal in English to keep the generated prompt fully in English.", customEnglishError: "Write the goal in English",
     priority: "Skills to prioritise", priorityLead: "Choose up to three skills to practise more often.", priorityHelp: "The tutor will still include other skills when they are relevant.",
-    focuses: ["Speaking fluency", "Conversation skills", "Listening comprehension", "Pronunciation", "Grammar accuracy", "Active vocabulary", "Reading comprehension", "Writing", "Everyday phrases", "Speaking confidence"],
-    selected: "selected", session: "Typical session", min: "min", frequency: "Sessions per week", format: "Practice format", formats: ["Voice first", "Voice and text", "Text first"], feedback: "Feedback style", feedbacks: ["Gentle — one essential change", "Balanced — one required, one optional", "Direct — concise and explicit"],
+    focuses: ["Speaking fluency", "Interaction and turn-taking", "Listening comprehension", "Pronunciation", "Grammar accuracy", "Active vocabulary", "Reading comprehension", "Writing", "Everyday phrases", "Communication repair"],
+    focusDifference: "Fluency means building a connected answer with fewer long pauses. Interaction means responding, asking follow-up questions, and keeping a dialogue moving.",
+    selected: "selected", session: "Typical session", min: "min", frequency: "Sessions per week", format: "Practice format", formats: ["Voice input + Read Aloud", "Voice input and text", "Mostly text"], formatNotes: ["Recommended: answer through dictation in the normal project chat, then listen to the tutor's text response with Read Aloud. This is different from real-time Voice Mode.", "Use dictation for spontaneous answers and text for writing, exact wording, and review.", "Type most answers; add short read-aloud or spoken tasks when useful."], feedback: "Feedback style", feedbacks: ["Gentle — one essential change", "Balanced — one required, one optional", "Direct — concise and explicit"],
     prompt: "SETUP PROMPT", for: "FOR", addGoal: "Add your goal", copied: "Copied", copy: "Copy prompt", local: "Created in this browser", chars: "characters",
   },
   ru: {
@@ -39,8 +41,9 @@ const ui = {
     goals: ["Уверенно общаться в повседневных ситуациях", "Самостоятельно справляться в поездках", "Понимать фильмы, видео и подкасты", "Читать книги, статьи и сайты", "Писать понятные сообщения и письма", "Подготовиться к экзамену по английскому", "Улучшать и поддерживать общий английский", "Другая цель"],
     describe: "Опишите цель", placeholder: "Например: понимать экскурсии в музеях и задавать подробные вопросы", customNote: "Опишите конкретную ситуацию или результат. Ваша формулировка попадёт в промпт без изменений.", customEnglishNote: "Напишите цель по-английски, чтобы готовый промпт был полностью на английском.", customEnglishError: "Напишите цель по-английски",
     priority: "Навыки в приоритете", priorityLead: "Выберите до трёх навыков, которые хотите практиковать чаще.", priorityHelp: "Репетитор будет добавлять и другие навыки, когда они нужны для задания.",
-    focuses: ["Беглость речи", "Разговорные навыки", "Понимание на слух", "Произношение", "Грамматическая точность", "Активный словарь", "Понимание прочитанного", "Письмо", "Повседневные выражения", "Уверенность в речи"],
-    selected: "выбрано", session: "Обычная длительность", min: "мин", frequency: "Занятий в неделю", format: "Формат практики", formats: ["В первую очередь голосом", "Голосом и текстом", "В первую очередь текстом"], feedback: "Стиль обратной связи", feedbacks: ["Мягкий — одно главное исправление", "Сбалансированный — одно обязательное и одно дополнительное", "Прямой — кратко и явно"],
+    focuses: ["Беглая связная речь", "Диалог и реакция на собеседника", "Понимание на слух", "Произношение", "Грамматическая точность", "Активный словарь", "Понимание прочитанного", "Письмо", "Повседневные выражения", "Выход из затруднения"],
+    focusDifference: "Беглая речь — связно формулировать ответ без долгих пауз. Диалог — реагировать на реплики, уточнять и поддерживать разговор.",
+    selected: "выбрано", session: "Обычная длительность", min: "мин", frequency: "Занятий в неделю", format: "Формат практики", formats: ["Голосовой ввод + Read Aloud", "Голосовой ввод и текст", "В основном текст"], formatNotes: ["Рекомендуемый вариант: диктуйте ответ в обычном чате проекта, затем слушайте текстовый ответ репетитора через Read Aloud. Это не real-time Voice Mode.", "Диктуйте спонтанные ответы, а текст используйте для письма, точных формулировок и разбора.", "Печатайте большинство ответов; при необходимости добавляйте короткие задания на чтение вслух или устную речь."], feedback: "Стиль обратной связи", feedbacks: ["Мягкий — одно главное исправление", "Сбалансированный — одно обязательное и одно дополнительное", "Прямой — кратко и явно"],
     prompt: "ПРОМПТ ДЛЯ НАСТРОЙКИ", for: "ДЛЯ", addGoal: "Добавьте цель", copied: "Скопировано", copy: "Скопировать промпт", local: "Создан в этом браузере", chars: "символов",
   },
 } as const;
@@ -53,7 +56,7 @@ export function Configurator({ locale }: { locale: Locale }) {
     level: "B1",
     goal: "conversation",
     customGoal: "",
-    focuses: ["speaking", "conversation"],
+    focuses: ["fluency", "interaction"],
     duration: 15,
     frequency: 3,
     format: "mixed",
@@ -185,6 +188,7 @@ export function Configurator({ locale }: { locale: Locale }) {
               </label>
             ))}
           </div>
+          <p className="focus-difference">{t.focusDifference}</p>
           <div className="selection-count">{input.focuses.length}/3 {t.selected}</div>
         </fieldset>
 
@@ -205,6 +209,7 @@ export function Configurator({ locale }: { locale: Locale }) {
             <option value="mixed">{t.formats[1]}</option>
             <option value="text">{t.formats[2]}</option>
           </select>
+          <small>{t.formatNotes[formatIndex[input.format]]}</small>
         </div>
 
         <div className="field">

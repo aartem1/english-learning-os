@@ -41,7 +41,7 @@ test("adapts platform copy and uses safe defaults", () => {
   assert.match(prompt, /everyday conversations/);
   assert.match(prompt, /balanced communication skills/);
   assert.match(prompt, /15 minutes, about 3 times per week/);
-  assert.match(prompt, /mix of voice and text/);
+  assert.match(prompt, /mix of dictated and typed answers/);
   assert.match(prompt, /one required correction/);
 });
 
@@ -68,7 +68,7 @@ test("generates Russian-facing setup configuration", () => {
     level: "B1",
     goal: "travel",
     customGoal: "",
-    focuses: ["speaking", "listening"],
+    focuses: ["fluency", "listening"],
     duration: 15,
     frequency: 3,
     format: "mixed",
@@ -77,7 +77,7 @@ test("generates Russian-facing setup configuration", () => {
 
   assert.match(prompt, /write all user-facing setup materials in Russian/);
   assert.match(prompt, /самостоятельно и понятно решать практические задачи в поездках/);
-  assert.match(prompt, /беглость речи, понимание на слух/);
+  assert.match(prompt, /беглая связная речь, понимание на слух/);
 });
 
 test("generates a fully English process independently of the website locale", () => {
@@ -87,7 +87,7 @@ test("generates a fully English process independently of the website locale", ()
     level: "B1",
     goal: "travel",
     customGoal: "",
-    focuses: ["speaking", "listening"],
+    focuses: ["fluency", "listening"],
     duration: 15,
     frequency: 3,
     format: "mixed",
@@ -99,4 +99,24 @@ test("generates a fully English process independently of the website locale", ()
   assert.match(prompt, /handle travel and practical situations clearly and independently/);
   assert.match(prompt, /Speaking fluency, Listening comprehension/);
   assert.doesNotMatch(prompt, /[А-Яа-яЁё]/);
+});
+
+test("defines the voice-first workflow without depending on real-time tools", () => {
+  const prompt = generateBootstrapPrompt({
+    locale: "en",
+    platform: "chatgpt",
+    level: "B1",
+    goal: "conversation",
+    customGoal: "",
+    focuses: ["fluency", "interaction"],
+    duration: 15,
+    frequency: 3,
+    format: "voice",
+    feedback: "balanced",
+  });
+
+  assert.match(prompt, /dictates into the normal project chat/);
+  assert.match(prompt, /Read Aloud/);
+  assert.match(prompt, /If connected tools are unavailable there/);
+  assert.match(prompt, /Do not assess pronunciation.*from a text transcript/);
 });
