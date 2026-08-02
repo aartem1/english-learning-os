@@ -79,3 +79,24 @@ test("generates Russian-facing setup configuration", () => {
   assert.match(prompt, /самостоятельно и понятно решать практические задачи в поездках/);
   assert.match(prompt, /беглость речи, понимание на слух/);
 });
+
+test("generates a fully English process independently of the website locale", () => {
+  const prompt = generateBootstrapPrompt({
+    locale: "en",
+    platform: "chatgpt",
+    level: "B1",
+    goal: "travel",
+    customGoal: "",
+    focuses: ["speaking", "listening"],
+    duration: 15,
+    frequency: 3,
+    format: "mixed",
+    feedback: "balanced",
+  });
+
+  assert.match(prompt, /Use English only for the entire process/);
+  assert.match(prompt, /English only, including explanations and feedback/);
+  assert.match(prompt, /handle travel and practical situations clearly and independently/);
+  assert.match(prompt, /Speaking fluency, Listening comprehension/);
+  assert.doesNotMatch(prompt, /[А-Яа-яЁё]/);
+});

@@ -13,8 +13,10 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { max-width: 100%; overflow-x: clip; scroll-behavior: smooth; }
 body {
+  max-width: 100%;
+  overflow-x: clip;
   margin: 0;
   background: var(--paper);
   color: var(--ink);
@@ -25,6 +27,8 @@ body {
 a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; }
 .shell { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+.shell > *, .hero > *, .section-heading > *, .architecture-grid > *, .configurator > * { min-width: 0; }
+main[lang="ru"] h1, main[lang="ru"] h2, main[lang="ru"] h3, main[lang="ru"] strong, main[lang="ru"] b, main[lang="ru"] p { overflow-wrap: anywhere; }
 
 .site-header { height: 82px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
 .brand { display: inline-flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 650; letter-spacing: -.01em; }
@@ -133,6 +137,7 @@ h1 em { font-family: Georgia, serif; font-weight: 400; letter-spacing: -.045em; 
 select { width: 100%; height: 44px; padding: 0 12px; appearance: none; border: 1px solid #b8b6ad; border-radius: 0; background: var(--white); color: var(--ink); background-image: linear-gradient(45deg, transparent 50%, #555 50%), linear-gradient(135deg, #555 50%, transparent 50%); background-position: calc(100% - 16px) 18px, calc(100% - 11px) 18px; background-size: 5px 5px; background-repeat: no-repeat; }
 .choice-stack { display: grid; gap: 7px; }
 .choice { min-height: 42px; padding: 0 12px; display: flex; align-items: center; gap: 10px; border: 1px solid #c6c4bb; cursor: pointer; font-size: 12px; }
+.choice span { min-width: 0; overflow-wrap: anywhere; }
 .choice input, .chip input { position: absolute; opacity: 0; pointer-events: none; }
 .choice i { margin-left: auto; width: 10px; height: 10px; border: 1px solid #999b94; border-radius: 50%; }
 .choice.active { background: var(--ink); color: white; border-color: var(--ink); }
@@ -151,6 +156,7 @@ input[type="range"] { width: 100%; accent-color: var(--ink); }
 .config-output { min-width: 0; display: flex; flex-direction: column; background: var(--dark); color: var(--white); }
 .output-head { min-height: 58px; padding: 0 18px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #394038; }
 .output-label { display: flex; align-items: baseline; gap: 10px; font: 600 10px/1 var(--font-geist-mono); letter-spacing: .07em; }
+.output-label span, .output-label small { overflow-wrap: anywhere; }
 .output-label small { color: var(--lime); font: inherit; font-size: 8px; }
 .copy-button { padding: 8px 13px; border: 1px solid #4d554b; background: transparent; color: white; font-size: 10px; cursor: pointer; }
 .copy-button:hover { border-color: var(--lime); color: var(--lime); }
@@ -200,6 +206,8 @@ footer a { color: var(--ink); font-weight: 650; }
 @media (max-width: 600px) {
   .shell { width: calc(100% - 28px); }
   .site-header { height: 68px; }
+  .site-header .brand { min-width: 0; }
+  .site-header .brand > span:last-child { overflow-wrap: anywhere; }
   .brand { font-size: 12px; }
   .brand-mark { width: 28px; height: 28px; }
   nav { font-size: 11px; }
@@ -231,10 +239,10 @@ footer a { color: var(--ink); font-weight: 650; }
   .priority-line div:nth-child(even) { border-right: 0; }
   .priority-line div:nth-child(n+3) { border-top: 1px solid var(--line); }
   .config-form { padding: 22px 18px; }
-  .output-head { align-items: stretch; padding: 0 12px; }
-  .output-label { gap: 7px; font-size: 9px; }
+  .output-head { align-items: center; gap: 8px; padding: 10px 12px; }
+  .output-label { min-width: 0; flex: 1; flex-wrap: wrap; gap: 5px 7px; font-size: 9px; line-height: 1.25; }
   .output-label small { font-size: 7px; }
-  .copy-button { align-self: center; }
+  .copy-button { max-width: 48%; flex: 0 1 auto; white-space: normal; overflow-wrap: anywhere; }
   .config-output pre { min-height: 540px; padding: 20px 16px; font-size: 10px; }
   .setup-grid { grid-template-columns: 1fr; border-top: 0; }
   .setup-grid article { min-height: auto; padding: 18px 0 28px; border-top: 1px solid var(--line); }
