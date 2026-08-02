@@ -3,7 +3,7 @@ import { HomePage } from "../home-page";
 
 export const metadata: Metadata = {
   title: "English Learning OS — персональный AI-репетитор английского",
-  description: "Создайте систему изучения английского с AI-репетитором и прозрачной памятью в Notion с помощью одного установочного промпта.",
+  description: "Создайте промпт для AI-репетитора, который хранит историю занятий в Notion и использует прошлые результаты при выборе следующих упражнений.",
   alternates: { canonical: "/ru", languages: { en: "/", ru: "/ru" } },
 };
 
