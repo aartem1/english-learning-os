@@ -1,4 +1,5 @@
 export type ConfigInput = {
+  locale?: "en" | "ru";
   platform: "chatgpt" | "claude";
   level: string;
   goal: string;
