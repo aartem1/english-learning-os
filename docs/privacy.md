@@ -34,4 +34,4 @@ The examples in this repository are synthetic and are not derived from a real le
 
 ## Limit connector access
 
-When running the bootstrap prompt, select one Notion parent page and keep all writes inside it. The model should search only that parent for duplicates, ask before reusing an existing system, and verify every write by reading it back. If Notion tools are unavailable, it must switch to a manual setup pack rather than claim success.
+When running the bootstrap prompt, select one Notion parent page and keep all writes inside it. The model should search only that parent for duplicates, ask before reusing an existing system, and verify every write by reading it back. If Notion tools are unavailable or read-only, it must switch to a manual setup pack rather than claim success.

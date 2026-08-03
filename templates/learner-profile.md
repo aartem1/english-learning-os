@@ -1,5 +1,7 @@
 # Learner Profile
 
+- Method version: 2026-08-03.1
+
 ## Observable goals
 
 - [Situation and behaviour that would demonstrate useful progress]
@@ -19,6 +21,7 @@
 - Response mode: [text / read aloud / mixed]
 - Feedback density: [one essential change / balanced / direct]
 - Default language: [English / mixed]
+- Priority behaviours: [generated from selected Fluency, Interaction, Listening, or other focuses]
 
 ## Constraints and boundaries
 

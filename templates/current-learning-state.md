@@ -2,6 +2,8 @@
 
 > Keep this page short. It is an operational snapshot, not a learner biography or session archive.
 
+- Method version: 2026-08-03.1
+
 ## Active priorities
 
 1. [Highest-value observable target]
@@ -17,8 +19,11 @@
 
 ## Recent balance
 
+- Last primary skills: [skill, skill, skill]
+- Last learning strands: [strand, strand, strand]
 - Last task families: [family, family, family]
 - Last mechanics: [mechanic, mechanic, mechanic]
+- Last channels: [channel, channel, channel]
 - Underused strand: [strand]
 - Variety guardrail: [specific restriction for the next task]
 

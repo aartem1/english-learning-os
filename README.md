@@ -4,13 +4,14 @@ An open-source reference implementation for creating a personalised AI English t
 
 **Live site:** [English](https://english-learning-os-ochre.vercel.app) · [Русский](https://english-learning-os-ochre.vercel.app/ru)
 
-The website generates one self-contained bootstrap prompt for ChatGPT or Claude. Paste it into a fresh conversation with Notion connected: the model builds the workspace, prepares the runtime Project materials, verifies what it created, and returns the few interface steps that still require a person.
+The website generates one self-contained bootstrap prompt for ChatGPT or Claude. Paste it into a fresh conversation with a Notion tool that can read and write: the model builds the workspace, prepares the runtime Project materials, verifies what it created, and returns the few interface steps that still require a person. With read-only or no Notion access, the same prompt produces a complete manual setup pack.
 
 The generator runs entirely in the browser. It sends no learner configuration to this site or to an API.
 
 ## Engineering highlights
 
 - deterministic, dependency-free prompt generation with Node test coverage;
+- a versioned canonical Method Source shared by the installer and repository template;
 - Next.js App Router with separate English and Russian document roots;
 - website language and generated learning-system language are independent;
 - a client-only configurator with no backend, account, API key, or analytics;
@@ -35,6 +36,8 @@ The reference lesson loop is:
 
 `independent attempt → limited feedback → fresh retry → changed-context transfer → delayed retrieval`
 
+Voice input plus Read Aloud is the recommended default. It increases both spoken production and auditory exposure while preserving a predictable project-chat workflow. Dedicated listening-comprehension tasks remain separate: they create an information gap, collect an answer before text support, and test meaning rather than simple retelling.
+
 ## What the bootstrap prompt does
 
 - checks whether Notion tools are actually available;
@@ -42,6 +45,8 @@ The reference lesson loop is:
 - searches for an existing system to avoid silent duplicates;
 - creates the minimal pages and databases;
 - keeps initial, assisted, and delayed evidence separate;
+- tracks Primary Skill, four learning strands, Channel, and Duration separately;
+- turns selected priorities into concrete lesson behaviours for fluency, interaction, listening, and other skills;
 - generates tailored Project Instructions and a Method Source;
 - reads the result back instead of claiming unverified success;
 - produces a short platform-specific manual setup guide;
@@ -53,6 +58,7 @@ The reference lesson loop is:
 - [`app/configurator.tsx`](app/configurator.tsx) — local browser configurator;
 - [`docs/setup-guide.md`](docs/setup-guide.md) — end-user setup and fallback path;
 - [`docs/architecture.md`](docs/architecture.md) — authority, state, and evidence model;
+- [`docs/upgrading.md`](docs/upgrading.md) — safe method upgrades without resetting history;
 - [`templates/`](templates) — the runtime artifacts created by the setup process;
 - [`examples/synthetic-learner.md`](examples/synthetic-learner.md) — fictional example only;
 - [`docs/privacy.md`](docs/privacy.md) — data-minimisation and publishing boundary.
@@ -76,7 +82,7 @@ npm run build
 
 ## Scope and limitations
 
-This is an engineering reference implementation, not evidence that the method is pedagogically superior. Automatic workspace creation requires a model conversation with working Notion read/write tools. Without them, the generated prompt can only produce a manual setup pack.
+This is an engineering reference implementation, not evidence that the method is pedagogically superior. Automatic workspace creation requires a model conversation with working Notion read/write tools. A standard read-only Notion connection cannot create the system; the generated prompt falls back to a manual setup pack.
 
 A model working from transcripts cannot reliably assess pronunciation, rhythm, stress, intonation, or full spoken intelligibility. Models can also create incorrect feedback or records; external state must remain visible and editable.
 

@@ -3,6 +3,7 @@ export type ConfigInput = {
   platform: "chatgpt" | "claude";
   level: string;
   goal: string;
+  customGoal?: string;
   focuses: string[];
   duration: number;
   frequency: number;

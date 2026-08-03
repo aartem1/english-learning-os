@@ -4,7 +4,7 @@ English Learning OS is deliberately split into layers with different lifetimes a
 
 ## Setup plane
 
-The browser generator produces a deterministic bootstrap prompt from a small learner configuration. The prompt detects available Notion tools, requires confirmation before writing, creates or prepares the workspace, generates runtime artifacts, and verifies the result.
+The browser generator produces a deterministic bootstrap prompt from a small learner configuration and one canonical, versioned Method Source. The prompt detects available Notion capabilities, requires confirmation before writing, creates or prepares the workspace, generates runtime artifacts, and verifies the result. Read-only access always uses the manual fallback.
 
 The setup plane never becomes a source of learning truth. Once installation is complete, runtime state lives in the layers below.
 
@@ -19,6 +19,8 @@ It should stay short enough to inspect and replace as one unit.
 ### 2. Method source
 
 Detailed secondary guidance: task mechanics, progression rules, evidence interpretation, variety constraints, data definitions, and recovery behaviour. This file is stable but can evolve independently of learner state.
+
+The canonical source lives in `lib/method-source.mjs`; `templates/method-source.md` is its generated, copy-ready mirror. Tests prevent the two from drifting.
 
 ### 3. Current Learning State
 
@@ -58,6 +60,8 @@ If two sources conflict, the higher source wins. A method update must not reset 
 4. Ask for the smallest useful fresh retry.
 5. Transfer the skill to a changed context or schedule delayed retrieval.
 
+For ordinary speaking and fluency work, the method protects two connected production blocks and batches feedback. For dedicated listening, it separates auditory delivery from comprehension evidence by collecting the first answer before text support.
+
 ### After a meaningful cycle
 
 1. Create exactly one Session record.
@@ -86,3 +90,15 @@ Immediate improvement shows that feedback was understood. It does not establish 
 - One error is not a recurring pattern without repeated or highly diagnostic evidence.
 - Raw transcripts are storage and audit material, not ordinary lesson context.
 - Every stored field should have a plausible effect on a future lesson.
+
+## Session classification
+
+Session records keep these dimensions separate:
+
+- **Primary Skill** — the main observable ability: Speaking, Listening, Interaction, Reading, Writing, Mediation, Repair, or Language Control;
+- **Learning Strand** — Meaning-focused Input, Meaning-focused Output, Language Focus, or Fluency Development;
+- **Channel** — Voice, Text, or Mixed;
+- **Task Family** and **Mechanic** — what the learner did and how the interaction worked;
+- **Duration** — scope in minutes.
+
+This separation makes balance auditable. A new topic does not disguise repeated mechanics, and listening exposure does not automatically count as listening-comprehension evidence.

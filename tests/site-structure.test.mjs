@@ -23,3 +23,23 @@ test("keeps production metadata free of development preview markers", async () =
 
   assert.doesNotMatch(files.join("\n"), /codex-preview|development/);
 });
+
+test("uses voice-first defaults and does not offer pronunciation as a focus", async () => {
+  const configurator = await read("app/configurator.tsx");
+
+  assert.match(configurator, /format: "voice"/);
+  assert.doesNotMatch(configurator, /"pronunciation"/i);
+  assert.doesNotMatch(configurator, /"Произношение"/i);
+});
+
+test("explains Notion capabilities and separates Read Aloud from listening evidence", async () => {
+  const [home, configurator] = await Promise.all([
+    read("app/home-page.tsx"),
+    read("app/configurator.tsx"),
+  ]);
+
+  assert.match(home, /read and write access/);
+  assert.match(home, /Read Aloud is delivery, not a listening test/);
+  assert.match(home, /Read Aloud — способ подачи, а не проверка аудирования/);
+  assert.match(configurator, /read-only connection/);
+});

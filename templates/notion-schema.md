@@ -8,7 +8,10 @@ Authoritative history of meaningful learning cycles.
 
 - **Name** — title
 - **Date** — date
-- **Learning Strand** — select: Speaking, Listening, Interaction, Grammar, Vocabulary, Writing, Mixed
+- **Duration** — number: minutes
+- **Channel** — select: Voice, Text, Mixed
+- **Primary Skill** — select: Speaking, Listening, Interaction, Reading, Writing, Mediation, Repair, Language Control
+- **Learning Strand** — select: Meaning-focused Input, Meaning-focused Output, Language Focus, Fluency Development
 - **Task Family** — select: Conversation, Decision, Explanation, Story, Comprehension, Repair, Writing
 - **Mechanic** — text or select
 - **Topic** — text
