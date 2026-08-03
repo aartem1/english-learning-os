@@ -14,7 +14,7 @@ The generator runs entirely in the browser. It sends no learner configuration to
 - a versioned canonical Method Source shared by the installer and repository template;
 - Next.js App Router with separate English and Russian document roots;
 - website language and generated learning-system language are independent;
-- a client-only configurator with no backend, account, API key, or analytics;
+- a client-only configurator with no backend, account, or API key; Vercel Web Analytics records aggregate page views, while learner configuration stays local;
 - a layered runtime model that separates instructions, method, current state, and evidence;
 - automatic Notion setup with confirmation, duplicate checks, read-back verification, and a complete manual fallback;
 - synthetic examples and explicit privacy boundaries instead of real learner data;

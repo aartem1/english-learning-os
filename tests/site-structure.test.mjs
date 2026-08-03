@@ -24,6 +24,13 @@ test("keeps production metadata free of development preview markers", async () =
   assert.doesNotMatch(files.join("\n"), /codex-preview|development/);
 });
 
+test("loads Vercel Web Analytics once from the shared document", async () => {
+  const rootDocument = await read("app/root-document.tsx");
+
+  assert.match(rootDocument, /@vercel\/analytics\/next/);
+  assert.equal(rootDocument.match(/<Analytics \/>/g)?.length, 1);
+});
+
 test("uses voice-first defaults and does not offer pronunciation as a focus", async () => {
   const configurator = await read("app/configurator.tsx");
 

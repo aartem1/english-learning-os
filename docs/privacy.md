@@ -4,6 +4,10 @@ English Learning OS is designed to work with less personal data, not more.
 
 The website generator runs locally in the browser. It does not submit configuration to a server. The generated prompt is visible before it is copied, so the learner can inspect or edit every instruction.
 
+## Website analytics
+
+The public website uses Vercel Web Analytics to count page views and understand aggregate traffic. It does not send the learner's configurator choices or generated prompt as custom analytics events. The configurator remains browser-local and the site has no learner account or application backend.
+
 ## Store only useful learning context
 
 Include information only when it can plausibly change task selection, difficulty, feedback, or review timing. A practical learning goal can be described without recording an employer, precise location, family information, health information, financial data, or private messages.
